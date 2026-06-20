@@ -1,0 +1,56 @@
+import csv
+import pandas as pd
+
+file_name = "tamil_movies_2006.csv"
+
+# 1. CSV create panna data
+movies_data = [
+    ["S.No", "Movie", "Description", "Director", "Lead Actor/Actress", "Genre"],
+    [1, "Vettaiyaadu Vilaiyaadu", "A stylish and highly successful crime thriller", "Gautham Vasudev Menon", "Kamal Haasan", "Crime Thriller"],
+    [2, "Varalaru: History of Godfather", "A blockbuster action-drama with Ajith Kumar playing a powerful triple role", "NA", "Ajith Kumar", "Action-Drama"],
+    [3, "Something Something Unakkum Enakkum", "A romantic family comedy starring Jayam Ravi and Trisha Krishnan", "NA", "Jayam Ravi & Trisha Krishnan", "Romantic Comedy"],
+    [4, "Pudhupettai", "A gritty, critically-lauded gangster film", "Selvaraghavan", "Dhanush", "Gangster"],
+    [5, "Imsai Arasan 23rd Pulikecei", "A highly innovative period comedy that launched Vadivelu in dual lead role", "NA", "Vadivelu", "Period Comedy"],
+    [6, "Veyil", "A bold, emotional crime drama screened at Cannes Film Festival", "Vasanthabalan", "NA", "Crime Drama"],
+    [7, "Thiruvilaiyaadal Aarambam", "A lighthearted romantic comedy starring Dhanush and Shriya Saran", "NA", "Dhanush & Shriya Saran", "Romantic Comedy"],
+    [8, "Pattiyal", "A gritty and emotional tale of Chennai's underworld", "Vishnuvardhan", "NA", "Underworld Drama"],
+    [9, "Sillunu Oru Kaadhal", "A romantic drama featuring celebrated soundtrack by A.R. Rahman", "NA", "NA", "Romantic Drama"],
+    [10, "Vallavan", "A campus romantic thriller directed by and starring Silambarasan TR", "Silambarasan TR", "Silambarasan TR", "Romantic Thriller"]
+]
+
+# 2. CSV file create pannu
+with open(file_name, 'w', newline='', encoding='utf-8') as f:
+    writer = csv.writer(f)
+    writer.writerows(movies_data)
+
+print(f"✅ CSV file '{file_name}' create aagiduchu\n")
+
+# 3. Pandas use panni padichu kaatu
+df = pd.read_csv(file_name)
+print("=== Ellam Movies List ===")
+print(df.to_string(index=False))
+
+# 4. Genre filter - Crime/Thriller mattum
+print("\n=== Crime/Thriller Movies ===")
+crime_movies = df[df['Genre'].str.contains('Crime|Thriller|Gangster', case=False, na=False)]
+print(crime_movies[['S.No', 'Movie', 'Genre']].to_string(index=False))
+
+# 5. Search function
+def search_movie(name):
+    result = df[df['Movie'].str.contains(name, case=False, na=False)]
+    if not result.empty:
+        print(f"\n🔍 '{name}' movie details:")
+        print(result.to_string(index=False))
+    else:
+        print(f"\n'{name}' movie list la illa bro")
+
+# Test search
+search_movie("Pudhupettai")
+search_movie("Vallavan")
+
+# 6. Director list
+print("\n=== Directors List ===")
+directors = df['Director'].unique()
+for d in directors:
+    if d != "NA":
+        print(f"- {d}")
